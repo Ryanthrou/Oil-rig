@@ -1,0 +1,77 @@
+{
+ "metal_grate_rusty": {
+  "maps": {
+   "diff": "tex/metal_grate_rusty/diff.jpg",
+   "nor": "tex/metal_grate_rusty/nor.jpg",
+   "arm": "tex/metal_grate_rusty/arm.jpg",
+   "disp": "tex/metal_grate_rusty/disp.jpg"
+  }
+ },
+ "metal_plate": {
+  "maps": {
+   "diff": "tex/metal_plate/diff.jpg",
+   "nor": "tex/metal_plate/nor.jpg",
+   "arm": "tex/metal_plate/arm.jpg",
+   "disp": "tex/metal_plate/disp.jpg"
+  }
+ },
+ "rusty_metal_02": {
+  "maps": {
+   "diff": "tex/rusty_metal_02/diff.jpg",
+   "nor": "tex/rusty_metal_02/nor.jpg",
+   "arm": "tex/rusty_metal_02/arm.jpg",
+   "disp": "tex/rusty_metal_02/disp.jpg"
+  }
+ },
+ "container_side": {
+  "maps": {
+   "diff": "tex/container_side/diff.jpg",
+   "nor": "tex/container_side/nor.jpg",
+   "arm": "tex/container_side/arm.jpg",
+   "disp": "tex/container_side/disp.jpg"
+  }
+ },
+ "blue_metal_plate": {
+  "maps": {
+   "diff": "tex/blue_metal_plate/diff.jpg",
+   "nor": "tex/blue_metal_plate/nor.jpg",
+   "arm": "tex/blue_metal_plate/arm.jpg",
+   "disp": "tex/blue_metal_plate/disp.jpg"
+  }
+ },
+ "green_metal_rust": {
+  "maps": {
+   "diff": "tex/green_metal_rust/diff.jpg",
+   "nor": "tex/green_metal_rust/nor.jpg",
+   "arm": "tex/green_metal_rust/arm.jpg",
+   "disp": "tex/green_metal_rust/disp.jpg"
+  }
+ },
+ "anti_slip_concrete": {
+  "maps": {
+   "diff": "tex/anti_slip_concrete/diff.jpg",
+   "nor": "tex/anti_slip_concrete/nor.jpg",
+   "arm": "tex/anti_slip_concrete/arm.jpg",
+   "disp": "tex/anti_slip_concrete/disp.jpg"
+  }
+ },
+ "corrugated_iron": {
+  "maps": {
+   "diff": "tex/corrugated_iron/diff.jpg",
+   "nor": "tex/corrugated_iron/nor.jpg",
+   "arm": "tex/corrugated_iron/arm.jpg",
+   "disp": "tex/corrugated_iron/disp.jpg"
+  }
+ },
+ "hessian_230": {
+  "maps": {
+   "diff": "tex/hessian_230/diff.jpg",
+   "nor": "tex/hessian_230/nor.jpg",
+   "arm": "tex/hessian_230/arm.jpg",
+   "disp": "tex/hessian_230/disp.jpg"
+  }
+ },
+ "hdri": {
+  "sky": "hdri/night_rig.hdr"
+ }
+}

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07090b" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>RIG SEVEN — Chapter One: Black Tide</title>
+    <link rel="preload" href="./fonts/cormorant-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/barlow-condensed-500.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gl" aria-label="Game viewport"></canvas>
+
+      <div id="ui">
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+          <div id="objective">
+            <span class="kicker">Objective</span>
+            <span id="objective-text">Inspect the wellhead valve</span>
+            <i class="rule"></i>
+          </div>
+
+          <div id="chapter-tag"><span>Chapter One</span><em>Black Tide</em></div>
+
+          <div id="status">
+            <div class="meter" id="meter-hp">
+              <span class="label">Condition</span>
+              <div class="bar"><i id="hp-fill"></i></div>
+            </div>
+            <div class="meter" id="meter-inf">
+              <span class="label">Infection</span>
+              <div class="bar"><i id="inf-fill"></i></div>
+            </div>
+            <div id="tool">
+              <span class="label">In hand</span>
+              <span id="tool-name">Pipe wrench</span>
+            </div>
+          </div>
+
+          <div id="crosshair"><i></i></div>
+
+          <div id="prompt" class="hidden">
+            <div class="ring">
+              <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" /><circle id="prompt-ring" cx="22" cy="22" r="19" /></svg>
+            </div>
+            <span class="key" id="prompt-key">E</span>
+            <span id="prompt-text">Hold to release</span>
+          </div>
+
+          <div id="subtitle" class="hidden">
+            <span id="sub-speaker"></span>
+            <span id="sub-text"></span>
+          </div>
+
+          <div id="damage-flash"></div>
+          <div id="low-health"></div>
+          <div id="hint" class="hidden"></div>
+        </div>
+
+        <!-- Cinematic bars -->
+        <div id="letterbox"><i class="bar top"></i><i class="bar bottom"></i></div>
+
+        <div id="titlecard" class="hidden">
+          <span class="kicker">Chapter One</span>
+          <h1>Black Tide</h1>
+          <p>North Sea — Platform Seven</p>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading">
+          <div class="load-inner">
+            <div class="brand">
+              <span class="mark">R7</span>
+              <span class="word">RIG SEVEN</span>
+            </div>
+            <div class="load-bar"><i id="load-fill"></i></div>
+            <div class="load-meta">
+              <span id="load-status">Booting deck systems</span>
+              <span id="load-pct">0%</span>
+            </div>
+          </div>
+          <div class="load-foot">A survival horror in three acts</div>
+        </div>
+
+        <!-- Menu -->
+        <div id="menu" class="hidden">
+          <div class="menu-left">
+            <div class="brand">
+              <span class="mark">R7</span>
+              <span class="word">RIG SEVEN</span>
+            </div>
+            <h1>Black<br />Tide</h1>
+            <p class="tagline">Chapter One · North Sea · 02:14</p>
+            <nav>
+              <button data-act="begin">Begin chapter</button>
+              <button data-act="controls">Controls</button>
+              <button data-act="settings">Visual settings</button>
+              <button data-act="credits">Credits</button>
+            </nav>
+            <p class="build" id="build-info"></p>
+          </div>
+          <div class="menu-right">
+            <div class="panel" id="panel-controls">
+              <h2>Controls</h2>
+              <div class="ctrl-grid">
+                <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div>
+                <div><kbd>Mouse</kbd><span>Look</span></div>
+                <div><kbd>Shift</kbd><span>Sprint</span></div>
+                <div><kbd>Space</kbd><span>Dodge</span></div>
+                <div><kbd>LMB</kbd><span>Swing wrench</span></div>
+                <div><kbd>E</kbd><span>Interact / hold</span></div>
+                <div><kbd>F</kbd><span>Throw flare</span></div>
+                <div><kbd>Esc</kbd><span>Pause</span></div>
+              </div>
+              <p class="note">On touch devices: left stick to move, drag the right side to look, <b>SWING</b> to attack, <b>USE</b> to interact.</p>
+            </div>
+            <div class="panel hidden" id="panel-settings">
+              <h2>Visual settings</h2>
+              <div class="opt">
+                <label>Quality preset</label>
+                <div class="seg" id="opt-quality">
+                  <button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button><button data-q="ultra">Ultra</button>
+                </div>
+              </div>
+              <div class="opt">
+                <label>Render scale</label>
+                <input type="range" id="opt-scale" min="0.5" max="1" step="0.05" value="1" />
+                <output id="opt-scale-out">100%</output>
+              </div>
+              <div class="opt toggle">
+                <label>Film grain</label><input type="checkbox" id="opt-grain" checked />
+              </div>
+              <div class="opt toggle">
+                <label>Motion blur</label><input type="checkbox" id="opt-mblur" checked />
+              </div>
+              <div class="opt toggle">
+                <label>Volumetric smoke</label><input type="checkbox" id="opt-vol" checked />
+              </div>
+              <div class="opt toggle">
+                <label>Rain</label><input type="checkbox" id="opt-rain" checked />
+              </div>
+              <p class="note" id="gpu-note"></p>
+            </div>
+            <div class="panel hidden" id="panel-credits">
+              <h2>Credits</h2>
+              <p>Photoscanned PBR surfaces and HDRI lighting by <b>Poly Haven</b> (CC0).</p>
+              <p>Type: Barlow Condensed, Cormorant Garamond, IBM Plex Mono — SIL Open Font License.</p>
+              <p>Engine, shaders, level, characters and sound: built for this project with three.js r171.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause -->
+        <div id="pause" class="hidden">
+          <div class="pause-inner">
+            <h2>Paused</h2>
+            <button data-act="resume">Resume</button>
+            <button data-act="restart">Restart chapter</button>
+            <button data-act="quit">Quit to menu</button>
+          </div>
+        </div>
+
+        <!-- Chapter end -->
+        <div id="chapter-end" class="hidden">
+          <div class="end-inner">
+            <span class="kicker">Chapter One complete</span>
+            <h1>Adrift</h1>
+            <p>Platform Seven is burning behind you. The water is not safe.</p>
+            <button data-act="replay">Play again</button>
+          </div>
+        </div>
+
+        <!-- Death -->
+        <div id="death" class="hidden">
+          <div class="death-inner">
+            <span class="kicker">You died</span>
+            <h1>The rig keeps<br />its own</h1>
+            <button data-act="retry">Retry from checkpoint</button>
+            <button data-act="quit">Quit to menu</button>
+          </div>
+        </div>
+
+        <!-- Touch controls -->
+        <div id="touch" class="hidden">
+          <div id="stick"><i></i></div>
+          <div id="touch-buttons">
+            <button id="btn-use" class="tbtn use">Use</button>
+            <button id="btn-swing" class="tbtn swing">Swing</button>
+            <button id="btn-flare" class="tbtn small">Flare</button>
+            <button id="btn-dodge" class="tbtn small">Dodge</button>
+          </div>
+          <div id="touch-hint">Drag right side to look</div>
+        </div>
+
+        <div id="rotate-hint" class="hidden">Turn your device sideways for the full frame</div>
+        <div id="fatal" class="hidden"><div><h2>WebGL unavailable</h2><p id="fatal-msg"></p></div></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

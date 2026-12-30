@@ -1,0 +1,22 @@
+{
+  "name": "rig-seven",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "RIG SEVEN — Chapter One: Black Tide. A browser survival-horror game built with three.js.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 12000",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 12000",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "0.171.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.171.0",
+    "puppeteer-core": "^23.11.1",
+    "typescript": "5.7.3",
+    "vite": "6.4.6"
+  }
+}
