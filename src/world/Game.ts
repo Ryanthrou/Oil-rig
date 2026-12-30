@@ -332,8 +332,7 @@ export class Game {
       document.body.classList.remove('cine');
       this.player.enabled = true;
       $('letterbox')?.classList.remove('on');
-      this.engine.camera.fov = 58;
-      this.engine.camera.updateProjectionMatrix();
+      this.engine.resize();
       this.setObjective('Seat the wellhead valve');
       this.showHint('Hold E to turn the wheel', 4);
     };
@@ -415,8 +414,7 @@ export class Game {
       document.body.classList.remove('cine');
       this.player.enabled = true;
       $('letterbox')?.classList.remove('on');
-      this.engine.camera.fov = 58;
-      this.engine.camera.updateProjectionMatrix();
+      this.engine.resize();
       this.checkpoint = 'afterBlast';
       this.setObjective('Reach the lifeboat on the lower deck');
       this.showHint('Follow the deck aft — the stairs are by the containers', 6);

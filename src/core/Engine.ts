@@ -79,6 +79,8 @@ export class Engine {
     this.renderer.setPixelRatio(1);
     this.renderer.setSize(rw, rh, false);
     this.camera.aspect = w / h;
+    // portrait phones need a wider vertical FOV to keep the horizontal framing usable
+    this.camera.fov = this.camera.aspect < 1.1 ? 74 : 58;
     this.camera.updateProjectionMatrix();
     this.postfx.setSize(rw, rh);
   }
